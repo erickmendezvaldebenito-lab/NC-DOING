@@ -469,7 +469,7 @@
       if (!b) return;
       var v = b.getAttribute('data-consent');
       try { localStorage.setItem('nc-consent', v); } catch (err) {}
-      window['ga-disable-G-2Q0CX9WRB7'] = v !== 'si';
+      ['G-ZS19WEXYVQ', 'G-2Q0CX9WRB7'].forEach(function (id) { window['ga-disable-' + id] = v !== 'si'; });
       if (v === 'si') { if (window.ncGA) window.ncGA(true); } else borrarGA();
       ver(false);
       if (quien) { quien.focus({ preventScroll: true }); quien = null; }

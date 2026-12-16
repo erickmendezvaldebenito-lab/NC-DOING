@@ -1,0 +1,127 @@
+# NC DOING · public_html/.htaccess (Apache 2.4)
+# Fuente: _fuente/servidor/htaccess. Lo publica _fuente/publicar.mjs: no lo edites en el servidor,
+# se reemplaza en la siguiente actualización (los bloques que agrega cPanel sí se conservan).
+
+<IfModule mod_dir.c>
+  DirectoryIndex index.html
+</IfModule>
+
+Options -Indexes
+
+ErrorDocument 404 /404.html
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+
+  # 1) /.well-known/ queda fuera de todas las reglas (AutoSSL valida ahí el certificado)
+  RewriteRule ^\.well-known(/|$) - [L]
+
+  # 2) Archivos ocultos y tipos que nunca se sirven
+  RewriteRule (^|/)\. - [F,L]
+  RewriteRule \.(md|mjs|log|bak|sql|zip)$ - [F,L,NC]
+  RewriteRule (^|/)error_log$ - [F,L,NC]
+  RewriteRule \.part[^/]*$ - [F,L,NC]
+
+  # 3) El WordPress anterior ya no existe: 410
+  RewriteRule ^(wp-login\.php|xmlrpc\.php|sw-login\.php)(/|$) - [G,L,NC]
+  RewriteRule ^(wp-admin|wp-json|wp-content|wp-includes|sw-admin)(/|$) - [G,L,NC]
+  RewriteRule ^wp-[a-z0-9_-]+\.php(/|$) - [G,L,NC]
+  # Los únicos PHP del sitio son enviar.php e intranet/acceso.php. Sin esta regla, /index.php
+  # seguiría ejecutando el WordPress anterior mientras sus archivos estén en public_html.
+  # Solo en ncdoing.cl y www: un subdominio con su carpeta dentro de public_html hereda este archivo.
+  RewriteCond %{HTTP_HOST} ^(www\.)?ncdoing\.cl\.?(:[0-9]+)?$ [NC]
+  RewriteCond %{REQUEST_URI} !^/(enviar\.php|intranet/acceso\.php)$
+  RewriteRule \.(php[0-9]?|phtml|phar)(/|$) - [G,L,NC]
+
+  # 4) Direcciones del WordPress anterior. Van antes que la regla de dominio y con destino
+  #    absoluto, así http://ncdoing.cl/contacto/ también llega en un solo salto.
+  #    QSD en los destinos con #: si no, Apache pegaría la consulta después del ancla.
+  RewriteRule ^pagina-ejemplo/?$ https://www.ncdoing.cl/ [R=301,L]
+  RewriteRule ^(alianzas|clientes)/?$ https://www.ncdoing.cl/#clientes [R=301,L,NE,QSD]
+  RewriteRule ^quienes-somos/?$ https://www.ncdoing.cl/#quienes-somos [R=301,L,NE,QSD]
+  RewriteRule ^contacto/?$ https://www.ncdoing.cl/#contacto [R=301,L,NE,QSD]
+  RewriteRule ^equipo/?$ https://www.ncdoing.cl/#equipo [R=301,L,NE,QSD]
+  RewriteRule ^(category/noticias|feed)/?$ https://www.ncdoing.cl/noticias/ [R=301,L]
+  RewriteRule ^author(/.*)?$ https://www.ncdoing.cl/ [R=301,L]
+  RewriteRule ^(sitemap_index|wp-sitemap|post-sitemap|page-sitemap|category-sitemap|author-sitemap)\.xml/?$ https://www.ncdoing.cl/sitemap.xml [R=301,L]
+
+  # 5) Dominio canónico: https y con www, en un salto. Solo ncdoing.cl y www.ncdoing.cl
+  #    (webmail, cpanel y otros subdominios no se tocan).
+  RewriteCond %{HTTP_HOST} ^ncdoing\.cl\.?(:[0-9]+)?$ [NC,OR]
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP_HOST} ^(www\.)?ncdoing\.cl\.?(:[0-9]+)?$ [NC]
+  RewriteRule ^ https://www.ncdoing.cl%{REQUEST_URI} [R=301,L,NE]
+</IfModule>
+
+<IfModule mod_headers.c>
+  <If "%{REQUEST_URI} !~ m#^/\.well-known/#">
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=(), browsing-topics=()"
+    Header always set Content-Security-Policy "default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'self'; form-action 'self'; script-src 'self' 'unsafe-inline' https://*.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://*.google-analytics.com https://*.googletagmanager.com; media-src 'self' blob:; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://analytics.google.com https://*.googletagmanager.com; frame-src 'self' https://lookerstudio.google.com; worker-src 'self' blob:; manifest-src 'self'; upgrade-insecure-requests"
+  </If>
+  # HSTS solo en respuestas por HTTPS, sin includeSubDomains
+  <If "%{HTTPS} == 'on' && %{REQUEST_URI} !~ m#^/\.well-known/#">
+    Header always set Strict-Transport-Security "max-age=31536000"
+  </If>
+  <If "%{REQUEST_URI} =~ m#^/intranet(/|$)#">
+    Header always set X-Robots-Tag "noindex, nofollow"
+  </If>
+</IfModule>
+
+# Caché: el HTML se revalida siempre; CSS y JS una semana; imágenes un mes; fuentes un año.
+# i18n.js y catalogo-datos.js se regeneran con cada noticia o producto, así que se revalidan.
+<IfModule mod_headers.c>
+  <FilesMatch "\.html$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+  <FilesMatch "\.(css|js)$">
+    Header set Cache-Control "public, max-age=604800"
+  </FilesMatch>
+  <FilesMatch "^(i18n|catalogo-datos)\.js$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+  <FilesMatch "\.(jpe?g|png|gif|webp|avif|svg|ico|mp4|webm)$">
+    Header set Cache-Control "public, max-age=2592000"
+  </FilesMatch>
+  <FilesMatch "\.(woff2?|ttf|otf)$">
+    Header set Cache-Control "public, max-age=31536000"
+  </FilesMatch>
+  <FilesMatch "^(sitemap\.xml|robots\.txt|llms\.txt|llms-full\.txt)$">
+    Header set Cache-Control "public, max-age=3600"
+  </FilesMatch>
+</IfModule>
+
+<IfModule mod_mime.c>
+  AddType image/svg+xml .svg
+  AddType image/webp .webp
+  AddType image/avif .avif
+  AddType font/woff2 .woff2
+  AddType application/manifest+json .webmanifest
+  AddCharset utf-8 .html .css .js .json .xml .txt .svg
+</IfModule>
+
+# Compresión: brotli si está disponible, gzip para el resto
+<IfModule mod_deflate.c>
+  <IfModule mod_filter.c>
+    <IfModule mod_brotli.c>
+      AddOutputFilterByType BROTLI_COMPRESS;DEFLATE text/html text/plain text/css text/javascript text/xml application/javascript application/json application/xml application/manifest+json image/svg+xml
+    </IfModule>
+    <IfModule !mod_brotli.c>
+      AddOutputFilterByType DEFLATE text/html text/plain text/css text/javascript text/xml application/javascript application/json application/xml application/manifest+json image/svg+xml
+    </IfModule>
+  </IfModule>
+</IfModule>
+<IfModule !mod_deflate.c>
+  <IfModule mod_brotli.c>
+    <IfModule mod_filter.c>
+      AddOutputFilterByType BROTLI_COMPRESS text/html text/plain text/css text/javascript text/xml application/javascript application/json application/xml application/manifest+json image/svg+xml
+    </IfModule>
+  </IfModule>
+</IfModule>
+
+# ---------------------------------------------------------------------------
+# Desde aquí hacia abajo cPanel puede agregar su bloque de manejador de PHP.
+# No escribir reglas propias debajo.

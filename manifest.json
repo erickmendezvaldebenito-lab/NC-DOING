@@ -1,11 +1,11 @@
 {
-  "version": "0faedc6006b5404d6d3f22bbb794045279a63d2bad6bb1141f76bc1094e75eb9",
+  "version": "d0241b5d3bf0eb97d28d1f9c82f22e06dd8338545f28cab1f55d85ad4d51ede7",
   "archivos": {
     ".htaccess": "ccdf51077d75c57088e56a89aaba3cdda4e20fb2cf9052f374858cfc68bb34b7",
     "404.html": "08ff9dadb744f2d5550b6a88963b6f5a193f5675e19b00bed55d5d438d33d7bb",
     "9fc63bc4f2d341bbef4c1c4dd7edc90b.txt": "b6c865075cdea4d39c6fb51d1eccfaf70d04c7dec905834c53d0d124ac5767a4",
     "assets/css/catalogo.css": "fa499173e99bbbcad856418328374b82d70f2571526ea4429f166f76542946c1",
-    "assets/css/intranet.css": "bffd115948eddebcfe04117c661f5f8c9c9f6d6327e79c0f6aa552b7503f1c8b",
+    "assets/css/intranet.css": "06c4571ea06faeb76f44b454d2132e41b24f416697bad1dff3fb012a83b17ad9",
     "assets/css/styles.css": "20f7281438ed2acf5b49b81f5ca30578ea99101b7d4edf9a9f1242901a8857f2",
     "assets/img/equipo/alejandro-chaur.jpg": "ca46c8d5d89a69cad07b8463f68601b8547966ecd3918de6e9062d53e14f3657",
     "assets/img/equipo/camilo-salazar.jpg": "4f44b80840c5f3759aac1ecfe341fcb0a4f1cd04162c7ade05d1d020013e8bb5",
@@ -97,7 +97,7 @@
     "favicon.ico": "1d0a0c63c14aa9b8912c60fedee005b4544682ecfae78334895353b55a3b0489",
     "index.html": "0fd2e78af1e36502214ee9e7974d1ba2267b76655343c42179f44fb83bcd5fc9",
     "intranet/acceso.php": "f1c0c0e2bc1717e1609aabd5348efbfafc024020934082bad03eed79be54d2da",
-    "intranet/index.html": "2643d6bd1db29127d015ecede8208e018e90093d688edf51ff76e19d1d14b288",
+    "intranet/index.html": "ecda17d4fce1f45a9ee75a2d0ba5d526c49c5908791bc5758d33694659b029a0",
     "lanzamos-el-newsletter-nanotecnologia-sostenible/index.html": "0aa8489d2633761d8ca5189d080c41623b281dbfb20195245c72fb80e8e55c00",
     "llms-full.txt": "b9ffeafd192da1e01af66531eb21f93ce3fec3b8cadadb1d9412daae77d2ec92",
     "llms.txt": "97a6ab829d0f0519b76bd2f8603b07b91d2fa132a3bfeb29e04bdc584b5b8e3d",

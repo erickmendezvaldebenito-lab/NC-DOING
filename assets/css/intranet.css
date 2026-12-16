@@ -62,4 +62,5 @@
 .intra-abrir{display:inline-flex;align-items:center;min-height:44px;padding:0 22px;border-radius:999px;background:#1D4ED8;color:#fff;font-size:14px;font-weight:600;text-decoration:none;transition:background-color .2s}
 .intra-abrir:hover{background:#1A43C0}
 .intra-informe{display:block;width:100%;height:min(78vh,760px);border:1px solid var(--line);border-radius:20px;background:#fff}
+@media (max-width:720px){[data-panel=trafico]{overflow-x:auto;-webkit-overflow-scrolling:touch}.intra-informe{width:900px;max-width:none;height:560px}}
 @media (max-width:760px){.intra-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.intra-vistas button{padding:8px 14px}}

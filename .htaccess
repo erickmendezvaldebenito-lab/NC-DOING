@@ -9,6 +9,10 @@
 Options -Indexes
 
 ErrorDocument 404 /404.html
+# 403 y 410 con la respuesta simple del servidor: la de cPanel (/403.shtml, /410.shtml) cae en la
+# regla de dominio y termina redirigida a un 404
+ErrorDocument 403 default
+ErrorDocument 410 default
 
 <IfModule mod_rewrite.c>
   RewriteEngine On
@@ -69,6 +73,12 @@ ErrorDocument 404 /404.html
   <If "%{REQUEST_URI} =~ m#^/intranet(/|$)#">
     Header always set X-Robots-Tag "noindex, nofollow"
   </If>
+</IfModule>
+
+# Sin ETag: con gzip se le pega "-gzip" y nunca coincide. Se revalida por Last-Modified (304).
+FileETag None
+<IfModule mod_headers.c>
+  Header unset ETag
 </IfModule>
 
 # Caché: el HTML se revalida siempre; CSS y JS una semana; imágenes un mes; fuentes un año.

@@ -312,6 +312,8 @@
 .cat .d-arrow:hover{transform:scale(1.08);border-color:color-mix(in srgb,var(--c) 50%,var(--line));color:color-mix(in srgb,var(--c) 70%,#000)}
 .cat .d-arrow svg{width:18px;height:18px}
 .cat .d-info{min-width:0}
+.cat .d-panel{display:contents}
+.cat .d-panel[hidden]{display:none}
 .cat .d-title h3{font-size:clamp(30px,3.4vw,42px);letter-spacing:-.02em}
 .cat .d-tag{margin:6px 0 8px;font-size:17px;line-height:1.45}
 .cat .d-use{max-width:60ch;font-size:15px;line-height:1.6;color:var(--mute)}

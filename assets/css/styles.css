@@ -176,12 +176,13 @@ ul{padding:0;list-style:none}
 
 /* vitrina: frascos en arco sobre plataforma luminosa (valores del catálogo) */
 .lineup{--h:clamp(160px,min(28vw,36vh),360px);position:relative;isolation:isolate;width:min(96vw,calc(var(--h)*3.1));height:calc(var(--h)*1.14);margin:2vh auto 2.4vh}
+.lineup picture{display:contents}
 .lineup img{position:absolute;left:50%;transform:translateX(-50%);width:auto;max-width:none;filter:drop-shadow(0 14px 16px rgba(0,0,0,.55))}
-.lineup img:nth-child(3){height:calc(var(--h)*1);bottom:calc(var(--h)*.045);z-index:5;filter:drop-shadow(0 18px 22px rgba(0,0,0,.6)) drop-shadow(0 0 26px rgba(242,106,27,.28))}
-.lineup img:nth-child(2){height:calc(var(--h)*.8);bottom:calc(var(--h)*.085);left:39.5%;z-index:4}
-.lineup img:nth-child(4){height:calc(var(--h)*.8);bottom:calc(var(--h)*.085);left:60.5%;z-index:4}
-.lineup img:nth-child(1){height:calc(var(--h)*.66);bottom:calc(var(--h)*.125);left:30.5%;z-index:3;filter:brightness(.9) drop-shadow(0 12px 14px rgba(0,0,0,.5))}
-.lineup img:nth-child(5){height:calc(var(--h)*.66);bottom:calc(var(--h)*.125);left:69.5%;z-index:3;filter:brightness(.9) drop-shadow(0 12px 14px rgba(0,0,0,.5))}
+.lineup picture:nth-child(3) img{height:calc(var(--h)*1);bottom:calc(var(--h)*.045);z-index:5;filter:drop-shadow(0 18px 22px rgba(0,0,0,.6)) drop-shadow(0 0 26px rgba(242,106,27,.28))}
+.lineup picture:nth-child(2) img{height:calc(var(--h)*.8);bottom:calc(var(--h)*.085);left:39.5%;z-index:4}
+.lineup picture:nth-child(4) img{height:calc(var(--h)*.8);bottom:calc(var(--h)*.085);left:60.5%;z-index:4}
+.lineup picture:nth-child(1) img{height:calc(var(--h)*.66);bottom:calc(var(--h)*.125);left:30.5%;z-index:3;filter:brightness(.9) drop-shadow(0 12px 14px rgba(0,0,0,.5))}
+.lineup picture:nth-child(5) img{height:calc(var(--h)*.66);bottom:calc(var(--h)*.125);left:69.5%;z-index:3;filter:brightness(.9) drop-shadow(0 12px 14px rgba(0,0,0,.5))}
 .lineup::before{content:"";position:absolute;left:50%;bottom:0;width:78%;height:calc(var(--h)*.26);transform:translateX(-50%);z-index:-1;border-radius:50%;
   background:radial-gradient(closest-side,rgba(18,60,150,.55),rgba(8,20,60,.35) 70%,transparent);border:2px solid rgba(110,170,255,.75);
   box-shadow:0 0 28px rgba(50,120,255,.75),0 0 70px rgba(50,120,255,.35),inset 0 0 26px rgba(70,140,255,.55)}

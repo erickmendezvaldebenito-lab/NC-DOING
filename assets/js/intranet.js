@@ -133,7 +133,7 @@
     if (v !== 'trafico') return;
     // informe de Analytics dentro de la intranet: su enlace viaja cifrado en el índice
     var u = data && data.trafico, p = lib.querySelector('[data-panel=trafico]');
-    if (!u || u.indexOf('https://lookerstudio.google.com/embed/') !== 0 || p.querySelector('iframe')) return;
+    if (!u || !/^https:\/\/(lookerstudio|datastudio)\.google\.com\/embed\//.test(u) || p.querySelector('iframe')) return;
     var fr = el('iframe', 'intra-informe'); fr.src = u; fr.title = T('vTrafico'); fr.allowFullscreen = true;
     fr.setAttribute('sandbox', 'allow-storage-access-by-user-activation allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox');
     p.querySelector('.intra-kpis').hidden = true; p.querySelector('.intra-ga').hidden = true; p.insertBefore(fr, p.firstChild);

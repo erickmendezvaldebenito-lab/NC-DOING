@@ -172,7 +172,8 @@
   if (st) {
     var tm;
     var openSub = function (o) { clearTimeout(tm); hs.toggleAttribute('data-open', o); st.setAttribute('aria-expanded', o ? 'true' : 'false'); };
-    st.addEventListener('click', function (e) { e.stopPropagation(); openSub(!hs.hasAttribute('data-open')); });
+    // con mouse ya lo abrió el paso del puntero: el clic lo deja abierto; con teclado o dedo, abre y cierra
+    st.addEventListener('click', function (e) { e.stopPropagation(); openSub(hoverOK && e.detail > 0 ? true : !hs.hasAttribute('data-open')); });
     hs.addEventListener('click', function (e) { if (e.target.closest('.subm a')) openSub(false); });
     document.addEventListener('click', function (e) { if (!hs.contains(e.target)) openSub(false); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && hs.hasAttribute('data-open')) { openSub(false); st.focus(); } });

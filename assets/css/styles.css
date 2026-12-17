@@ -255,10 +255,10 @@ ul{padding:0;list-style:none}
 /* ---------------------------------------------------------------------
    Equipo (16-dic-2026): retrato sobre gris claro, aro fino que se dibuja al entrar y movimiento lento (pedido:
    sutil, pro y sin colores cargados; se descartaron el fondo marino y el aro multicolor); nombre, cargo en texto simple y una fila inferior común («Socio fundador» o
-   «Ver reseña») para que todo quede a la misma altura. Cinco columnas en escritorio.
+   «Ver reseña») para que todo quede a la misma altura. Seis personas: una fila en escritorio, 3 + 3 en tableta y de a 2 en celular.
    --------------------------------------------------------------------- */
 @property --trazo{syntax:'<angle>';inherits:false;initial-value:360deg}
-.team{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:30px 12px;max-width:1080px;margin:0 auto}
+.team{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:30px 12px;max-width:1180px;margin:0 auto}
 .person{display:flex;flex-direction:column;align-items:center;text-align:center}
 /* con subgrilla, nombre, cargo y fila inferior quedan en la misma línea en toda la fila de tarjetas,
    aunque un nombre o un cargo ocupe dos líneas (el nombre se apoya abajo, pegado a su cargo) */
@@ -284,7 +284,7 @@ ul{padding:0;list-style:none}
   -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;
   transition:--trazo 2.2s var(--ease) calc(var(--n,0) * .18s)}
 .js .team:not(.in) .person > .avatar::after{--trazo:0deg;transition:none}
-.team .person:nth-child(2){--n:1}.team .person:nth-child(3){--n:2}.team .person:nth-child(4){--n:3}.team .person:nth-child(5){--n:4}
+.team .person:nth-child(2){--n:1}.team .person:nth-child(3){--n:2}.team .person:nth-child(4){--n:3}.team .person:nth-child(5){--n:4}.team .person:nth-child(6){--n:5}
 /* la foto se acerca y se aleja muy despacio, cada una a su tiempo */
 .person .avatar img{animation:respira 9s ease-in-out calc(var(--n,0) * -1.8s) infinite alternate}
 @keyframes respira{from{transform:scale(1)}to{transform:scale(1.07)}}
@@ -599,16 +599,12 @@ h1,h2,h3,h4{text-wrap:balance}
 .bio-pop .bio{margin-top:14px;text-align:justify;hyphens:manual;-webkit-hyphens:manual;font-size:15px;line-height:1.65;color:var(--mute)}
 .bio-x{position:absolute;top:12px;right:12px;display:grid;place-items:center;width:40px;height:40px;border:0;border-radius:50%;background:#EEF2F8;color:var(--ink);font-size:22px;line-height:1;cursor:pointer}
 .bio-x:hover{background:#E1E8F2}
-/* tableta: 3 + 2 centrados (grilla de 6 con la 4.ª desde la columna 2); celular: 2 + 2 + 1 centrada */
-@media (max-width:1023px){
-  .team{grid-template-columns:repeat(6,minmax(0,1fr));max-width:760px;column-gap:18px}
-  .person{grid-column:span 2}
-  .person:nth-child(4){grid-column:2 / span 2}
+/* seis personas: 3 + 3 mientras no quepan en una fila; de a 2 en celular */
+@media (max-width:1139px){
+  .team{grid-template-columns:repeat(3,minmax(0,1fr));max-width:760px;column-gap:18px}
 }
 @media (max-width:560px){
-  .team{grid-template-columns:repeat(4,minmax(0,1fr));column-gap:12px}
-  .person:nth-child(4){grid-column:span 2}
-  .person:nth-child(5){grid-column:2 / span 2}
+  .team{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:12px}
   .person > .avatar{width:128px;height:128px}
   .person h3{margin-top:12px;font-size:16px}
   .role{font-size:13px}
